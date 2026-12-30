@@ -1,0 +1,13 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App } from './App'
+import { profile } from './content/profile'
+import './styles.css'
+
+document.title = `${profile.nameLines.join(' ')} • ${profile.role}`
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

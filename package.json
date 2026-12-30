@@ -1,0 +1,32 @@
+{
+  "name": "devops-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^22.17.0 || >=24" },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit && node --disable-warning=ExperimentalWarning --experimental-strip-types src/content/learning.ts",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "preview:worker": "wrangler dev",
+    "photo": "node scripts/photo.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/*.test.ts",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.17.0",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.1.0",
+    "sharp": "^0.34.5",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2",
+    "wrangler": "^4.50.0"
+  }
+}

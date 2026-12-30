@@ -1,0 +1,23 @@
+Implement my DevOps portfolio in the current VS Code workspace. Work through implementation and testing now. Do not deploy, push, change DNS or create paid resources.
+
+First inspect the repository, its instructions, existing Cloudflare config and package manager. Preserve unrelated work. Read portfolio-reference/index.html in full. This is the approved interactive visual reference. Open it locally if possible. original.html is only for comparison with the previous horizontal header. Keep these files outside the production bundle. If the reference is missing, ask for it before guessing the design.
+
+Design
+- Reproduce index.html faithfully in React with Vite and TypeScript, using plain CSS. Adapt an existing React setup if present. Do not embed the HTML in an iframe or inject it as a string.
+- Preserve the warm off-white background, charcoal typography, orange accents, oversized name, whitespace, borders, project cards, AWS progress, dialogs and original isometric SVG. Convert the SVG layers to React elements and retain mouse and keyboard interaction. No redesign, new sections, dashboard or theme changes.
+- Fixed vertical profile sidebar on desktop with portrait, name, role, Overview, Work, Lab log, About, Résumé and Contact. Track active section on scroll. Keep content clear of the sidebar. At 780px and below use the compact profile header with a collapsible vertical menu. Support keyboard navigation, Escape, focus return and reduced motion.
+- Match the two project case studies and lab highlights in the reference. Keep claims factual. Do not invent links, employment dates, metrics, or qualifications. Confirm identity details in one editable profile file before public launch.
+
+Dynamic content with static hosting
+- Split into reusable components for profile navigation, hero, deployment diagram, projects, lab log, about, accessible dialog and contact form. Use typed local content files for profile, links, projects, diagram layers and learning tracks. Render from data so adding records never requires a JSX edit. Use stable IDs. Derive percentages, sort day numbers descending, and expand/collapse earlier entries. The six sample highlights represent 18 completed days out of 100. Store completedDays separately from published highlights and validate bounds.
+- Add a local owner-only photo tool, e.g. npm run photo -- /path/to/photo.jpg, to crop, resize and save public/profile.webp using a development dependency. Document replacement and removal. Use a circular object-fit cover image with initials on error. No visitor upload button. Changes become public after rebuilding and redeploying. Do not use localStorage for public content. Support an optional real résumé PDF and hide unavailable links.
+- Keep everything except contact static. No database, CMS, login, separate Node server, paid services or client secrets.
+
+Cloudflare
+- Target a single Cloudflare Worker with static assets from dist, using Wrangler and a same-origin POST /api/contact endpoint. Serve static requests as assets. Verify current Cloudflare documentation before choosing configuration and free-tier limits. Do not assume unlimited free usage.
+- Replace the contact placeholder with name, email and message, accessible validation, pending, success and recoverable error states. Prevent duplicate submits. Worker must enforce JSON, size and field limits, validate email, handle spam with honeypot and server-verified Turnstile, and send using Resend with a verified From address and validated Reply-To. Keep recipient fixed on server. Return safe errors without logging message content or secrets. Never simulate successful delivery if credentials are missing. Provide ignored .dev.vars and a placeholder example. Only the Turnstile site key may be public among these credentials.
+- Explain how to configure provider accounts, verified sender domain, secrets, local testing, build, preview and manual Wrangler deployment. Mention any possible costs or limits. Keep contact optional when unconfigured, with an honest fallback if a public email is supplied.
+
+Verification
+- Run install, typecheck, build and relevant tests. Test at 1440, 1024, 390 and 320 px if browser tooling is available. Compare with the reference, fix overflow, test menu, active links, dialogs, diagram, missing photo, lab expansion and form validation. Mock email delivery in tests. Do not send real messages.
+- Write README.md with exact commands, file locations and examples for updating my profile, photo, résumé, projects and AWS progress. Finish with a concise summary, checks actually run and remaining setup. Clearly distinguish unverified integrations.
